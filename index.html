@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SERP Preview Tool — Title & Meta Description Length Checker</title>
+<meta name="description" content="Free SERP preview tool. Check title and meta description length in characters and pixels, with desktop and mobile Google previews.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#03040a;color:#e6edf3;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:34px 18px 60px}.badge{display:inline-block;border:1px solid #a3e635;color:#bef264;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:2px}h1{font-size:clamp(34px,6vw,58px);margin:16px 0 8px;line-height:1.05}h1 span{background:linear-gradient(90deg,#a3e635,#22d3ee,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:#a8b3c7;font-size:18px;max-width:720px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:28px}.panel{background:#0b1120;border:1px solid #1e293b;border-radius:18px;padding:22px}label{display:block;font-size:13px;font-weight:700;color:#94a3b8;margin:14px 0 6px}input,textarea{width:100%;background:#05070d;border:1px solid #24304a;color:#e6edf3;border-radius:10px;padding:11px 12px;font-size:15px}input:focus,textarea:focus{outline:none;border-color:#a3e635}.count{font-size:13px;margin-top:6px;color:#94a3b8}.ok{color:#a3e635}.warn{color:#fbbf24}.bad{color:#f87171}.serp{background:#fff;border-radius:14px;padding:20px;font-family:Arial,sans-serif}.site{color:#202124;font-size:14px}.url{color:#4d5156;font-size:12px;margin:2px 0 8px}.stitle{color:#1a0dab;font-size:20px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sdesc{color:#4d5156;font-size:14px;line-height:1.55;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mobile{max-width:380px}.note{color:#94a3b8;font-size:14px;margin-top:18px}footer{margin-top:44px;color:#64748b;text-align:center}a{color:#bef264}
+</style></head><body><div class="wrap">
+<span class="badge">FREE SEO TOOL</span><h1>SERP Preview <span>Tool</span></h1>
+<p class="sub">See how your page may look in Google before you publish — with character counts, pixel width, and truncation warnings for title and meta description.</p>
+<div class="grid"><div class="panel">
+<label style="margin-top:0">PAGE TITLE</label><input id="title" value="Local SEO Services for Dentists | Example Clinic">
+<div class="count" id="tcount"></div>
+<label>META DESCRIPTION</label><textarea id="desc" rows="4">Get more patient calls from Google Maps and local search. Google Business Profile optimisation, citations, reviews and location pages — book a free local SEO audit today.</textarea>
+<div class="count" id="dcount"></div>
+<label>SITE NAME</label><input id="site" value="Example Dental SEO">
+<label>URL</label><input id="url" value="https://example.com/local-seo-dentists">
+<p class="note">Guide: titles usually fit around 50–60 characters / ~580px on desktop. Descriptions around 140–160 characters. Google can rewrite both, so treat this as a preview, not a promise.</p>
+</div><div class="panel"><label style="margin-top:0">DESKTOP PREVIEW</label>
+<div class="serp"><div class="site" id="psite"></div><div class="url" id="purl"></div><div class="stitle" id="ptitle"></div><div class="sdesc" id="pdesc"></div></div>
+<label>MOBILE PREVIEW</label>
+<div class="serp mobile"><div class="site" id="msite"></div><div class="url" id="murl"></div><div class="stitle" id="mtitle"></div><div class="sdesc" id="mdesc"></div></div>
+</div></div>
+<footer>Built by <a href="https://github.com/jawwadahmedkhan">Jawad Ahmed Khan</a> — SEO Specialist · Web Developer · AI Automation</footer></div>
+<script>
+const $=id=>document.getElementById(id),ctx=document.createElement("canvas").getContext("2d");
+function px(text,font){ctx.font=font;return Math.round(ctx.measureText(text).width)}
+function verdict(n,lo,hi){return n<lo?["warn","a bit short — you have room for a keyword or benefit"]:n<=hi?["ok","good length"]:["bad","likely to be truncated"]}
+function render(){
+ const t=$("title").value,d=$("desc").value;
+ const tw=px(t,"20px Arial");
+ let v=verdict(t.length,30,60);
+ $("tcount").innerHTML=t.length+" characters · ~"+tw+"px — <span class='"+v[0]+"'>"+v[1]+"</span>"+(tw>580?' <span class="bad">(over ~580px desktop width)</span>':"");
+ v=verdict(d.length,120,160);
+ $("dcount").innerHTML=d.length+" characters — <span class='"+v[0]+"'>"+v[1]+"</span>";
+ let crumb=$("url").value.replace(/^https?:\/\//,"").replace(/\/$/,"").split("/").join(" › ");
+ ["p","m"].forEach(p=>{$(p+"site").textContent=$("site").value;$(p+"url").textContent=crumb;$(p+"title").textContent=t;$(p+"title").title=t;$(p+"desc").textContent=d});
+}
+["title","desc","site","url"].forEach(id=>$(id).addEventListener("input",render));render();
+</script></body></html>
